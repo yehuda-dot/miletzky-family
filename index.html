@@ -227,7 +227,8 @@ section[hidden]{display:none}
 .hm-tog button[aria-pressed=true]{background:var(--accent);color:#fff}
 .hm-tog button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
 .hm-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:10px 0 0;color:var(--muted)}
-.hm-legend span{display:inline-flex;gap:6px;align-items:center}.hm-legend i{width:14px;height:6px;border-radius:2px}
+.hm-legend{flex-direction:column;gap:6px}.lg-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.lg-row b{color:var(--ink);font-weight:500}
+.hm-legend span{display:inline-flex;gap:6px;align-items:center}.hm-legend i{width:14px;height:6px;border-radius:2px}.hm-legend i.sq{width:14px;height:14px;border-radius:3px}.hm-legend i.cp{width:18px;height:18px;border-radius:50%;border:2px solid #3b2a1c;background:#fffdf8;font-style:normal;font-weight:700;font-size:12px;line-height:14px;text-align:center;color:#3b2a1c}
 .hm-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}
 #fansvg{width:100%;height:auto;display:block;direction:ltr;touch-action:manipulation}
 #fansvg .seg{cursor:pointer;stroke:#fffdf8;stroke-width:2}
@@ -1210,8 +1211,8 @@ if(document.readyState!=='loading')c();else document.addEventListener('DOMConten
     var s=document.querySelector('#fansvg .seg[data-id="'+id+'"]');if(s)s.classList.add('sel');
     var n=document.querySelector('.pn[data-id="'+id+'"]');if(n)n.classList.add('sel');
     var chain=[p.n.split(',')[0]],c=id;for(var i=0;i<8;i++){c=kidOf(c);if(!c)break;chain.push(P[c].n.split(',')[0])}
-    var rel=[['אבא',p.f],['אמא',p.m]];var k=kidOf(id);if(k)rel.push(['ילד/ה',k]);
-    var h=(p.ph?'<img src="'+p.ph+'" alt="">':'')+'<div class="br">ענף '+p.br+'</div><h3>'+esc(p.n)+'</h3>'+(p.alt?'<div class="alt">'+esc(p.alt)+'</div>':'')+
+    var rel=[['אבא',p.f],['אמא',p.m]];var k=kidOf(id);if(k){var sp=P[k].f===id?P[k].m:P[k].f;if(sp)rel.push([P[k].f===id?'אשתו':'בעלה',sp]);rel.push(['ילד/ה',k])}if(id==='yd')rel.push(['אשתו','ym']);if(id==='ym')rel.push(['בעלה','yd']);
+    var h=(p.ph?'<img src="'+p.ph+'" alt="">':'')+'<div class="br"><i style="display:inline-block;width:11px;height:11px;border-radius:3px;margin-left:5px;background:'+(BC[p.br]||'#999')+'"></i>משפחת '+p.br+'</div><h3>'+esc(p.n)+'</h3>'+(p.alt?'<div class="alt">'+esc(p.alt)+'</div>':'')+
       '<div>'+dt(p.d)+(p.pl?(p.d?' · ':'')+esc(p.pl):'')+'</div><div class="lv"><i style="background:'+LV[p.lv][1]+'"></i>'+LV[p.lv][0]+'</div>'+(p.note?'<p style="margin:6px 0">'+esc(p.note)+'</p>':'')+
       (chain.length>1?'<div class="path">הקשר: '+chain.map(esc).join(' ← ')+'</div>':'');
     var r=rel.filter(function(x){return x[1]&&P[x[1]]});
@@ -1222,32 +1223,48 @@ if(document.readyState!=='loading')c();else document.addEventListener('DOMConten
   }
   $('pcard').addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){card(b.dataset.go);if(view==='tree')focus(b.dataset.go)}});
   /* ---------- מעגל הדורות ---------- */
-  var NS='http://www.w3.org/2000/svg',R0=96,W=[0,94,92,88,84,80],G=5,FILL=['','#8b5e3c','#a07a4c','#93a065','#aebb82','#c9d3a6'],TXT=['','#fff','#fff','#22301a','#22301a','#2e3a24'];
+  var NS='http://www.w3.org/2000/svg',R0=96,W=[0,94,92,88,84,80],G=5;
   var rIn=function(g){var r=R0;for(var i=1;i<g;i++)r+=W[i];return r},rOut=function(g){return rIn(g)+W[g]};
   var pt=function(r,a){a=a*Math.PI/180;return[r*Math.sin(a),-r*Math.cos(a)]};
   function arc(r1,r2,a1,a2){var p1=pt(r2,a1),p2=pt(r2,a2),p3=pt(r1,a2),p4=pt(r1,a1),l=Math.abs(a2-a1)>180?1:0,sw=a2>a1?1:0;
     return 'M'+p1+' A'+r2+','+r2+' 0 '+l+' '+sw+' '+p2+' L'+p3+' A'+r1+','+r1+' 0 '+l+' '+(1-sw)+' '+p4+'Z'}
-  var out='',found=[0,0,0,0,0,0];
+  /* צבע לכל משפחה, בגווני עץ. ככל שהדור רחוק יותר הגוון בהיר יותר */
+  var BC={'מילצקי':'#6b3f22','יודקובסקי':'#5f7a2e','רזניק':'#a5552c','שיף':'#2f6650','רוזנשטיין':'#b0862a','לוינשטיין':'#3f6f86'};
+  var LIGHT=[0,0,.12,.3,.45,.55];
+  var mix=function(hex,t){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return 'rgb('+[r,g,b].map(function(c){return Math.round(c+(255-c)*t)}).join(',')+')'};
+  var out='',brk='',found=[0,0,0,0,0,0];
   [['yd',0,180],['ym',360,180]].forEach(function(S){
-    function walk(id,g,j){if(g>G)return;var n=Math.pow(2,g),span=(S[2]-S[1])/n,a1=S[1]+j*span,a2=a1+span;
+    var dir=S[2]>S[1]?1:-1;
+    function walk(id,g,j){if(g>G)return;var n=Math.pow(2,g),span=Math.abs(S[2]-S[1])/n,a1=S[1]+dir*j*span,a2=a1+dir*span;
+      var cg=Math.min(2.2,span*.2),sg=Math.min(.5,span*.05);
+      if(j%2===0){a1+=dir*cg/2;a2-=dir*sg/2}else{a1+=dir*sg/2;a2-=dir*cg/2}
       if(!id){out+='<path class="seg gap" d="'+arc(rIn(g),rOut(g),a1,a2)+'"><title>עוד לא נמצא</title></path>';return}
-      var p=P[id];found[g]++;
-      out+='<path class="seg" data-id="'+id+'" fill="'+FILL[g]+'" d="'+arc(rIn(g),rOut(g),a1,a2)+'"><title>'+esc(p.n)+'</title></path>';
-      out+='<path class="band" fill="'+LV[p.lv][1]+'" d="'+arc(rOut(g)-7,rOut(g)-2,a1+(a2>a1?.6:-.6),a2-(a2>a1?.6:-.6))+'"/>';
+      var p=P[id];found[g]++;var fill=mix(BC[p.br]||'#7a6a55',LIGHT[g]),tc=g<=3?'#fff':'#1f2a16';
+      out+='<path class="seg" data-id="'+id+'" fill="'+fill+'" d="'+arc(rIn(g),rOut(g),a1,a2)+'"><title>'+esc(p.n)+' · משפחת '+p.br+'</title></path>';
+      out+='<path class="band" fill="'+LV[p.lv][1]+'" d="'+arc(rOut(g)-7,rOut(g)-2,a1+dir*.5,a2-dir*.5)+'"/>';
+      if(g===4)tc='#1f2a16';
       var mid=(a1+a2)/2,rm=(rIn(g)+rOut(g))/2-3,q=pt(rm,mid),nm=p.n.replace(/, לבית .*|, בת .*/,'').replace(/^(הרב ד"ר|הרב|ר')\s+/,'').replace(/\s*\(.*?\)/g,'');
       if(g<=2){var w=nm.split(' '),h=Math.ceil(w.length/2);
-        out+='<text x="'+q[0]+'" y="'+(q[1]-4)+'" text-anchor="middle" font-size="'+(g===1?18:15.5)+'" font-weight="700" fill="'+TXT[g]+'">'+esc(w.slice(0,h).join(' '))+'</text><text x="'+q[0]+'" y="'+(q[1]+16)+'" text-anchor="middle" font-size="'+(g===1?18:15.5)+'" font-weight="700" fill="'+TXT[g]+'">'+esc(w.slice(h).join(' '))+'</text>'}
+        out+='<text x="'+q[0]+'" y="'+(q[1]-4)+'" text-anchor="middle" font-size="'+(g===1?18:15.5)+'" font-weight="700" fill="'+tc+'">'+esc(w.slice(0,h).join(' '))+'</text><text x="'+q[0]+'" y="'+(q[1]+16)+'" text-anchor="middle" font-size="'+(g===1?18:15.5)+'" font-weight="700" fill="'+tc+'">'+esc(w.slice(h).join(' '))+'</text>'}
       else{var rot=mid-90;if(mid>180&&mid<360)rot+=180;
-        out+='<text transform="translate('+q+') rotate('+rot+')" text-anchor="middle" dy="5" font-size="'+(g===3?13.5:12)+'" font-weight="500" fill="'+TXT[g]+'">'+esc(nm.split(' ').slice(0,2).join(' '))+'</text>'}
+        out+='<text transform="translate('+q+') rotate('+rot+')" text-anchor="middle" dy="5" font-size="'+(g===3?13.5:12)+'" font-weight="500" fill="'+tc+'">'+esc(nm.split(' ').slice(0,2).join(' '))+'</text>'}
+      if(g<G&&(p.f||p.m))couple(g+1,j,id);
       walk(p.f,g+1,j*2);walk(p.m,g+1,j*2+1)}
+    /* קשת כהה שמחברת את שני בני הזוג (ההורים של אותו אדם), ועיגול + ביניהם */
+    function couple(g,j,child){var span=Math.abs(S[2]-S[1])/Math.pow(2,g),c1=S[1]+dir*(2*j)*span,c2=c1+dir*2*span,cg=Math.min(2.2,span*.2),r=rIn(g)+2;
+      var x1=pt(r,c1+dir*cg/2),x2=pt(r,c2-dir*cg/2),m=pt(r,(c1+c2)/2);
+      brk+='<path d="M'+x1+' A'+r+','+r+' 0 0 '+(dir>0?1:0)+' '+x2+'" fill="none" stroke="#3b2a1c" stroke-width="4" stroke-linecap="round"/>'+
+        '<circle cx="'+m[0]+'" cy="'+m[1]+'" r="'+(g<=2?9:7)+'" fill="#fffdf8" stroke="#3b2a1c" stroke-width="2"/><text x="'+m[0]+'" y="'+(m[1]+(g<=2?4.5:3.8))+'" text-anchor="middle" font-size="'+(g<=2?14:11)+'" font-weight="700" fill="#3b2a1c">+</text>'}
+    couple(1,0,S[0]);
     walk(P[S[0]].f,1,0);walk(P[S[0]].m,1,1)});
+  out+=brk;
   out+='<g class="hub"><circle r="'+(R0-4)+'" fill="#6b4a2e"/><line x1="0" y1="'+(-R0+14)+'" x2="0" y2="'+(R0-14)+'" stroke="#8b6a4a"/>'+
     '<text class="hd" data-id="yd" x="44" y="-4" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">יצחק דוד</text><text x="-44" y="-4" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">ימימה</text>'+
     '<text x="0" y="30" text-anchor="middle" font-size="12" fill="#e9dcc6">נקודת המוצא</text></g>';
   $('fansvg').innerHTML=out;
   $('fansvg').addEventListener('click',function(e){var s=e.target.closest('.seg[data-id]');if(s){card(s.dataset.id);if(matchMedia('(max-width:860px)').matches)$('pcard').scrollIntoView({behavior:'smooth',block:'start'})}
     else if(e.target.closest('.hub')){var r=$('fansvg').getBoundingClientRect();card(e.clientX>r.left+r.width/2?'yd':'ym')}});
-  $('hm-legend').innerHTML=['g','y','o','d'].map(function(k){return '<span><i style="background:'+LV[k][1]+'"></i>'+LV[k][0]+'</span>'}).join('')+'<span><i style="background:#f3eee3;border:1px dashed #cdbf9f;height:10px"></i>עוד לא נמצא</span>';
+  $('hm-legend').innerHTML='<div class="lg-row"><b>משפחה:</b>'+Object.keys(BC).map(function(k){return '<span><i class="sq" style="background:'+BC[k]+'"></i>'+k+'</span>'}).join('')+'</div><div class="lg-row"><b>ביסוס (הפס בקצה):</b>'+['g','y','o','d'].map(function(k){return '<span><i style="background:'+LV[k][1]+'"></i>'+LV[k][0]+'</span>'}).join('')+'<span><i class="sq" style="background:#f3eee3;border:1px dashed #cdbf9f"></i>עוד לא נמצא</span><span><i class="cp">+</i>בני זוג</span></div>';
   $('hm-bars').innerHTML=[1,2,3,4,5].map(function(g){var t=Math.pow(2,g+1);return '<div class="hm-bar"><span>דור '+g+' ('+t+')</span><div><i style="width:'+(found[g]/t*100)+'%"></i></div><span>'+found[g]+'/'+t+'</span></div>'}).join('');
   /* ---------- תצוגת עץ (גרירה והגדלה) ---------- */
   var view='fan',built=false,pos={},TW=0,TH=0,X,Y,s=1,tx=0,ty=0,pw=$('pw'),vp=$('pedi');
@@ -1261,7 +1278,7 @@ if(document.readyState!=='loading')c();else document.addEventListener('DOMConten
     TW=leaf*UW;TH=(maxD+1)*UH+40;X=function(id){return TW-pos[id].x};Y=function(id){return TH-pos[id].d*UH-60};
     var h='',l='';
     Object.keys(pos).forEach(function(id){var p=P[id];
-      h+='<div class="pn'+(pos[id].d===0?' root':'')+'" data-id="'+id+'" style="left:'+X(id)+'px;top:'+(Y(id)-31)+'px;--c:'+LV[p.lv][1]+'">'+(p.ph?'<img src="'+p.ph+'" alt="">':'')+'<b>'+esc(p.n)+'</b><small>'+dt(p.d)+'</small></div>';
+      h+='<div class="pn'+(pos[id].d===0?' root':'')+'" data-id="'+id+'" style="left:'+X(id)+'px;top:'+(Y(id)-31)+'px;--c:'+LV[p.lv][1]+';border-top:6px solid '+(BC[p.br]||'#999')+'">'+(p.ph?'<img src="'+p.ph+'" alt="">':'')+'<b>'+esc(p.n)+'</b><small>'+dt(p.d)+'</small></div>';
       [p.f,p.m].filter(function(k){return k&&pos[k]}).forEach(function(k){var x1=X(id),y1=Y(id)-31,x2=X(k),y2=Y(k)+36,my=(y1+y2)/2;
         l+='<path class="'+(P[k].lv==='d'?'d':'')+'" d="M'+x1+','+y1+' V'+my+' H'+x2+' V'+y2+'"/>'})});
     l+='<path d="M'+(X('yd')-84)+','+Y('yd')+' H'+(X('ym')+84)+'" style="stroke:#6b4a2e;stroke-width:3"/>';
