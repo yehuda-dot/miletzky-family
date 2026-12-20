@@ -169,9 +169,53 @@ dialog#lb::backdrop{background:rgba(30,20,10,.75)}
 .lb-close{position:fixed;top:max(14px,4vh);left:max(14px,4vw);z-index:5;background:#fff;border:1px solid var(--line);border-radius:999px;width:34px;height:34px;font-size:18px;cursor:pointer}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:none;border-radius:999px;width:38px;height:38px;font-size:20px;cursor:pointer}
 .lb-prev{right:8px}.lb-next{left:8px}
-@media (max-width:760px){dialog#lb{box-sizing:border-box;width:calc(100vw - 16px);max-width:calc(100vw - 16px);margin:auto;overflow-x:hidden}.lb-wrap{grid-template-columns:minmax(0,1fr);overflow-y:auto;overflow-x:hidden}.lb-img img{max-height:60vh;max-width:100%}.lb-info{max-height:none}}
+@media (max-width:900px){dialog#lb{box-sizing:border-box;width:calc(100vw - 16px);max-width:calc(100vw - 16px);margin:auto;overflow-x:hidden}.lb-wrap{grid-template-columns:minmax(0,1fr);overflow-y:auto;overflow-x:hidden}.lb-img img{max-height:60vh;max-width:100%}.lb-info{max-height:none}}
 @media (max-width:820px){.mapwrap{grid-template-columns:1fr}}
 @media (max-width:600px){section{padding:18px 14px}.card{max-width:none}}
+/* ===== שיפורי תצוגה לנייד ולמחשב (12.2026) ===== */
+a{color:var(--accent2)}a:hover{color:var(--accent)}
+section,.branch-title,h3[id]{scroll-margin-top:66px}
+nav a.on{background:var(--accent);color:#fff}
+.tbl td.ltr{text-align:right}
+.connector{color:#a8977a}
+.lb-nav{direction:ltr;unicode-bidi:isolate}
+.lb-wrap,.lb-info{overscroll-behavior:contain}
+html:has(dialog[open]){overflow:hidden}
+.g-raw summary{padding:8px 0;min-height:32px}
+@media (min-width:901px){.lb-close{position:absolute;top:12px;left:12px}.lb-info h3{margin-left:44px}}
+/* גרירה בעכבר של העץ והמפה */
+.drag{cursor:grab}.drag.dragging{cursor:grabbing;user-select:none}
+/* כפתור חזרה למעלה */
+#totop{position:fixed;left:16px;bottom:16px;z-index:6;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--accent);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(60,40,20,.18);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+@media (max-width:1000px){
+  /* תפריט עליון בשורה אחת שנגללת לצד */
+  nav ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 8px;gap:4px}
+  nav ul::-webkit-scrollbar{display:none}
+  nav li{flex:none}
+  nav a{padding:8px 12px;font-size:15px;white-space:nowrap}
+}
+@media (max-width:700px){
+  header.hero{padding:32px 16px 26px}
+  .hero .route{font-size:14px}
+  main{padding:12px 8px 60px}
+  section{margin:14px 0}
+  h2{font-size:25px}
+  /* טבלאות: כל שורה הופכת לכרטיס */
+  .wrap.stack{overflow-x:visible}
+  .stack .tbl thead{display:none}
+  .stack .tbl,.stack .tbl tbody,.stack .tbl tr,.stack .tbl td{display:block;width:100%}
+  .stack .tbl tr{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 10px}
+  .stack .tbl tr:hover td{background:none}
+  .stack .tbl td{border:0;padding:3px 0}
+  .stack .tbl td[data-label]::before{content:attr(data-label)": ";font-weight:700;color:var(--accent2);font-size:13px}
+  .stack .tbl td:first-child{font-weight:700;font-size:15.5px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px}
+  .stack .tbl td:first-child::before{display:none}
+  .stack .tbl td:empty{display:none}
+  .stack .tbl td.ltr{direction:rtl;unicode-bidi:normal}
+  .glink{display:inline-block;padding:4px 0}
+}
+@media print{nav,#totop,.maphint,.fthint,.scrollhint{display:none!important}section{break-inside:auto;box-shadow:none}.ftwrap,.wrap,.mapscroll{overflow:visible}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -920,7 +964,7 @@ dialog#lb::backdrop{background:rgba(30,20,10,.75)}
         c.appendChild(b);
       }else{
         var btn=el('button','g-open');btn.type='button';btn.setAttribute('aria-label','הגדלה: '+it.t);
-        var im=el('img','g-thumb');im.src='materials/'+it.files[0][0];im.alt=it.t;im.loading='lazy';if(it.files[0][2])im.classList.add('rot180');im.decoding='async';
+        var im=el('img','g-thumb');im.src='materials/thumbs/'+it.files[0][0];im.onerror=function(){if(this.src.indexOf('/thumbs/')>-1)this.src='materials/'+it.files[0][0]};im.alt=it.t;im.loading='lazy';if(it.files[0][2])im.classList.add('rot180');im.decoding='async';
         btn.appendChild(im);btn.appendChild(b);
         if(it.files.length>1)b.appendChild(el('div','g-count',it.files.length+' צילומים'));
         btn.addEventListener('click',function(){openLb(it,0)});
@@ -966,6 +1010,56 @@ dialog#lb::backdrop{background:rgba(30,20,10,.75)}
 <script>
 (function(){function c(){document.querySelectorAll('.ftwrap').forEach(function(w,i){var r=(i===0&&w.querySelector('.n.me'))||w.querySelector('.ft>ul>li>.n');if(!r)return;var a=r.getBoundingClientRect(),b=w.getBoundingClientRect();w.scrollLeft+=(a.left+a.width/2)-(b.left+b.width/2);});}
 if(document.readyState!=='loading')c();else document.addEventListener('DOMContentLoaded',c);window.addEventListener('load',c);})();
+</script>
+<script>
+/* שיפורי תצוגה לנייד ולמחשב: תפריט פעיל, טבלאות ככרטיסים, גרירה, מפה, חזרה למעלה */
+(function(){
+  var narrow=function(){return window.matchMedia('(max-width:700px)').matches};
+  /* טבלאות: תווית עמודה לכל תא, לתצוגת כרטיסים בטלפון */
+  document.querySelectorAll('.wrap>.tbl').forEach(function(t){
+    var hs=[].map.call(t.querySelectorAll('thead th'),function(h){return h.textContent.trim()});
+    if(!hs.length)return;
+    t.querySelectorAll('tbody tr').forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(hs[i])td.setAttribute('data-label',hs[i])})});
+    t.parentNode.classList.add('stack');
+  });
+  /* תפריט עליון: סימון הסקשן הנוכחי */
+  var links={};document.querySelectorAll('nav a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  var cur=null;
+  function setOn(id){if(id===cur||!links[id])return;cur=id;
+    for(var k in links)links[k].classList.toggle('on',k===id);
+    var a=links[id],ul=a.closest('ul');
+    if(ul&&ul.scrollWidth>ul.clientWidth){var r=a.getBoundingClientRect(),u=ul.getBoundingClientRect();if(r.left<u.left||r.right>u.right)ul.scrollLeft+=(r.left+r.width/2)-(u.left+u.width/2)}}
+  if('IntersectionObserver' in window){
+    var vis={};
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});
+      var best=null;Object.keys(links).forEach(function(id){if(!best&&vis[id])best=id});if(best)setOn(best)},{rootMargin:'-70px 0px -55% 0px'});
+    Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
+  }
+  /* גרירה בעכבר של עצים רחבים ושל המפה */
+  document.querySelectorAll('.ftwrap,.mapscroll').forEach(function(w){
+    var down=false,moved=false,sx=0,sl=0;
+    function upd(){w.classList.toggle('drag',w.scrollWidth>w.clientWidth+2)}
+    upd();window.addEventListener('resize',upd);window.addEventListener('load',upd);
+    w.addEventListener('mousedown',function(e){if(e.button!==0||!w.classList.contains('drag'))return;down=true;moved=false;sx=e.clientX;sl=w.scrollLeft});
+    window.addEventListener('mousemove',function(e){if(!down)return;var d=e.clientX-sx;if(!moved&&Math.abs(d)>5){moved=true;w.classList.add('dragging')}if(moved){w.scrollLeft=sl-d;e.preventDefault()}});
+    window.addEventListener('mouseup',function(){if(!down)return;down=false;setTimeout(function(){w.classList.remove('dragging')},0)});
+    w.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+  });
+  /* מפה: אזור לחיצה גדול יותר סביב כל נקודה, ובטלפון גלילה אל ההסבר */
+  var NS='http://www.w3.org/2000/svg';
+  document.querySelectorAll('#pts .pt').forEach(function(g){
+    var c=g.querySelector('circle');if(!c)return;
+    var h=document.createElementNS(NS,'circle');h.setAttribute('cx',c.getAttribute('cx'));h.setAttribute('cy',c.getAttribute('cy'));h.setAttribute('r',22);
+    h.setAttribute('fill','transparent');h.setAttribute('style','pointer-events:all;stroke:none');h.setAttribute('class','hit');
+    g.insertBefore(h,g.firstChild);
+    g.addEventListener('click',function(){var mi=document.getElementById('mapinfo');if(!mi||!window.matchMedia('(max-width:820px)').matches)return;
+      var r=mi.getBoundingClientRect();if(r.top>window.innerHeight-60||r.bottom<70)mi.scrollIntoView({behavior:'smooth',block:'center'})});
+  });
+  /* כפתור חזרה למעלה */
+  var b=document.createElement('button');b.id='totop';b.type='button';b.setAttribute('aria-label','חזרה לראש הדף');b.textContent='↑';
+  b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});document.body.appendChild(b);
+  var tick=false;window.addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){b.classList.toggle('show',window.scrollY>900);tick=false})},{passive:true});
+})();
 </script>
 </body>
   </html>
