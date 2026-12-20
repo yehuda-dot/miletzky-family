@@ -283,6 +283,7 @@ body.sub .hero h1{font-size:clamp(24px,4vw,32px);margin:0}
 @media (max-width:860px){.hm-grid{grid-template-columns:1fr}#pcard{position:static}}
 @media (max-width:600px){#pedi{height:68vh}header.hero{padding:22px 16px 18px}.hero .route{display:none}.hero p{font-size:15px}#home .lead{font-size:14.5px;line-height:1.6}#home{padding-top:16px}.hm-head{gap:8px}#home h2{font-size:23px}}
 #fansvg .cpl{pointer-events:none}#fansvg .cpl.on{stroke:#d4a017;stroke-width:6;stroke-dasharray:none}
+#fanwrap{position:relative}#fansvg{user-select:none;-webkit-user-select:none}#fanwrap .ftools{position:static;flex-direction:row;justify-content:center;margin-top:6px}#fanwrap .ftools button{width:40px;height:40px}#fanwrap.zoomed #fansvg{touch-action:none;cursor:grab}.fhint{margin:4px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -315,7 +316,7 @@ body.sub .hero h1{font-size:clamp(24px,4vw,32px);margin:0}
   <div class="hm-legend" id="hm-legend"></div>
   <div class="hm-grid">
     <div>
-      <div id="fanwrap"><svg viewBox="-560 -560 1120 1120" id="fansvg" role="img" aria-label="מעגל הדורות: האבות של יצחק דוד וימימה"></svg></div>
+      <div id="fanwrap"><svg viewBox="-560 -560 1120 1120" id="fansvg" role="img" aria-label="מעגל הדורות: האבות של יצחק דוד וימימה"></svg><div class="ptools ftools"><button type="button" id="fz-in" aria-label="הגדלה">+</button><button type="button" id="fz-out" aria-label="הקטנה">−</button><button type="button" id="fz-fit" aria-label="כל המעגל">⤢</button></div><p class="fhint">הגדלה: כפתור +, צביטה או לחיצה כפולה · כשמוגדל, גוררים כדי לזוז</p></div>
       <div id="pedi" hidden><div id="pw"></div><p class="phint">גוררים כדי לזוז · צביטה או גלגלת להגדלה · לוחצים על אדם</p>
         <div class="ptools"><button type="button" id="pz-in" aria-label="הגדלה">+</button><button type="button" id="pz-out" aria-label="הקטנה">−</button><button type="button" id="pz-fit" aria-label="כל העץ">⤢</button><button type="button" id="pz-home" aria-label="חזרה לנקודת המוצא">⌂</button></div></div>
     </div>
@@ -1236,7 +1237,12 @@ if(document.readyState!=='loading')c();else document.addEventListener('DOMConten
    sima:{n:'סימא',lv:'o',br:'רוזנשטיין',fam:'לא ידוע',note:'אשת צבי הירש, לפי ספר פרום.'},
    rivka:{n:'רבקה מרים, לבית פרלוב',lv:'y',br:'רוזנשטיין',fam:'פרלוב',f:'mjperlov',m:'saramilka',note:'לפי ספר פרום. בתאריכי הלידה והפטירה שלה יש סתירה בספר (1868 או 1869; 1935 או 1936).'},
    mjperlov:{n:'משה יוסף פרלוב',d:'1852–1893',lv:'y',br:'רוזנשטיין',fam:'פרלוב',note:'לפי ספר פרום עמ\' 353. קבור בטבריה.'},
-   saramilka:{n:'שרה מילכה',lv:'o',br:'רוזנשטיין',fam:'לא ידוע',note:'אשתו הראשונה של משה יוסף פרלוב, לפי ספר פרום. הוריה: ראו קו פרלוב.'},
+   saramilka:{n:'שרה מילכה',lv:'o',br:'רוזנשטיין',fam:'לא ידוע',f:'yaakovel',m:'tzipora',note:'אשתו הראשונה של משה יוסף פרלוב, והמינקת של ר\' ישראל פרלוב, "הינוקא" מסטולין. לפי ספר פרום.'},
+   yaakovel:{n:'יעקב אליעזר',lv:'o',br:'רוזנשטיין',fam:'לא ידוע',f:'avmord',note:'אבי שרה מילכה, לפי ספר פרום, שם בלבד.'},
+   tzipora:{n:'צפורה',lv:'o',br:'רוזנשטיין',fam:'לוביצקי',f:'mbloviz',m:'mirlob',note:'אם שרה מילכה, בת משה בער מלוביצקי, לפי ספר פרום.'},
+   avmord:{n:'אברהם מרדכי מלוצק',lv:'o',br:'רוזנשטיין',fam:'לא ידוע',note:'לפי ספר פרום, שם בלבד.'},
+   mbloviz:{n:'משה בער מלוביצקי',lv:'o',br:'רוזנשטיין',fam:'לוביצקי',note:'לפי ספר פרום, שם בלבד.'},
+   mirlob:{n:'מרים',lv:'o',br:'רוזנשטיין',fam:'לא ידוע',note:'אשת משה בער, לפי ספר פרום עמ\' 353. לא הוכח שהיא אותה מרים שהיא בת ר\' שלמה מקרלין.'},
    mylev:{n:'משה יהודה לוינשטיין',d:'1943–1976',lv:'d',br:'לוינשטיין',f:'chaimal',m:'masharachel',pu:1,note:'בן חיים אלכסנדר ומאשה רחל לפי תעתיק המצבה וכרטיס 34111 במאגר. נישואי ההורים לא אומתו. הזיהוי כאבי ימימה: לפי עדות יהודה.'},
    yehudit:{n:'יהודית (ג\'ולייט), לבית לאנג',lv:'y',br:'לוינשטיין',fam:'לאנג',f:'natlang',m:'rachlang',note:'לפי ספר פרום, עמ\' 321. הוריה לפי עץ מקוון בלבד (MyHeritage, ייבוא מעץ י. ברלזון), לא נבדק במסמך.'},
    natlang:{n:'נתן לאנג',lv:'o',br:'לוינשטיין',fam:'לאנג',f:'meirlang',m:'yentel',note:'לפי עץ מקוון בלבד.'},
@@ -1262,7 +1268,8 @@ if(document.readyState!=='loading')c();else document.addEventListener('DOMConten
    rafoshri:{n:'רפאל אושרי',lv:'o',br:'לוינשטיין',fam:'אושרי',note:'לפי עץ מקוון בלבד. משפחת אושרי מגיעה למרדכי אושרי [מקאלוואריא]; הדורות ביניהם לא פורטו.'},
    rivoshri:{n:'רבקה',lv:'o',br:'לוינשטיין',fam:'לא ידוע',note:'אשת רפאל אושרי, לפי עץ מקוון בלבד.'},
    mdrabin:{n:'מרדכי דב (בער) רבינוביץ',lv:'o',br:'לוינשטיין',fam:'רבינוביץ',note:'לפי עץ מקוון בלבד.'},
-   ahgold:{n:'אהרן גולדנברג [מפוביליץ\']',lv:'o',br:'לוינשטיין',fam:'גולדנברג',note:'לפי עץ מקוון בלבד. בן אברהם [מסקווער].'},
+   ahgold:{n:'אהרן גולדנברג [מפוביליץ\']',lv:'o',br:'לוינשטיין',fam:'גולדנברג',f:'avskv',note:'לפי עץ מקוון בלבד.'},
+   avskv:{n:'אברהם [מסקווער]',lv:'o',br:'לוינשטיין',fam:'גולדנברג',note:'אבי אהרן גולדנברג, לפי עץ מקוון בלבד.'},
    rachgold:{n:'רחל',lv:'o',br:'לוינשטיין',fam:'לא ידוע',note:'אשת אהרן גולדנברג, לפי עץ מקוון בלבד.'},
    tuvia:{n:'הרב ד"ר טוביה לוינשטיין',d:'נ. 1863',lv:'g',br:'לוינשטיין',f:'rmy',m:'francia',pl:'פרמריבו ← ציריך',note:'נולד בפרמריבו 26.11.1863. רב קהילת IRG בציריך 1912–1940. אשתו: פלורה מילר (Möller).'},
    rmy:{n:'הרב משה יהודה לוינשטיין',d:'1829–1864',lv:'g',br:'לוינשטיין',f:'ymlev',m:'regina',pl:'אוטרכט ← פרמריבו',note:'רב ראשי בפרמריבו. נישא לפרנסיה בליידן, 3.11.1858.'},
@@ -1270,7 +1277,9 @@ if(document.readyState!=='loading')c();else document.addEventListener('DOMConten
    koetser:{n:'דניאל מאיר קוטסר',alt:'Daniel Meyer Koetser',lv:'y',br:'לוינשטיין',fam:'קוטסר',note:'אבי פרנסיה, כפי שנקרא בסריקת רשומת הנישואין 1858.'},
    roosje:{n:'רוזיה דה לאו',alt:'Roosje de Leeuw',lv:'y',br:'לוינשטיין',fam:'לא ידוע',note:'אם פרנסיה, כפי שנקרא בסריקת רשומת הנישואין 1858.'},
    ymlev:{n:'יהודה משה לוינשטיין',lv:'y',br:'לוינשטיין',f:'mlev',m:'mariana'},
-   regina:{n:'רג\'ינה פלקה, לבית גולדברג',lv:'y',br:'לוינשטיין',fam:'גולדברג',note:'לפי רשומת הפטירה באוטרכט 1844 (נקראה חלקית): בת פאלקה גולדברג ו-[Rane?] Meijer. דור זה מחוץ למעגל.'},
+   regina:{n:'רג\'ינה פלקה, לבית גולדברג',lv:'y',br:'לוינשטיין',fam:'גולדברג',f:'falke',m:'ranemeijer',note:'הוריה לפי רשומת הפטירה באוטרכט 1844, אקט 986, שנקראה חלקית.'},
+   falke:{n:'פאלקה גולדברג',alt:'Falke Goldberg',lv:'y',br:'לוינשטיין',fam:'גולדברג',note:'אבי רג\'ינה, לפי רשומת הפטירה שלה (אוטרכט 1844), שנקראה חלקית. הדמיון לשם Folcke Goldberg, אבי מאיר גולדברג, תומך באפשרות של קרבה, אבל לא סוגר אותה.'},
+   ranemeijer:{n:'[Rane?] מאייר',alt:'[Rane?] Meijer',lv:'y',br:'לוינשטיין',fam:'מאייר',note:'אם רג\'ינה, לפי רשומת הפטירה שלה (אוטרכט 1844). השם הפרטי לא הוכרע.'},
    mlev:{n:'משה לוינשטיין',lv:'y',br:'לוינשטיין'},
    mariana:{n:'מריאנה, לבית הולנדר',alt:'Hollander',lv:'y',br:'לוינשטיין',fam:'הולנדר',note:'שם משפחתה לפני הנישואין שנוי במחלוקת (Juda או Hollander), לא הוכרע.'}
   };
@@ -1300,27 +1309,29 @@ if(document.readyState!=='loading')c();else document.addEventListener('DOMConten
   }
   $('pcard').addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){card(b.dataset.go);if(view==='tree')focus(b.dataset.go)}});
   /* ---------- מעגל הדורות ---------- */
-  var NS='http://www.w3.org/2000/svg',R0=96,W=[0,94,92,88,84,80],G=5;
+  var NS='http://www.w3.org/2000/svg',R0=96,W=[0,94,92,88,84,80,74,68,62,58,54],G=1;
+  /* מספר הטבעות נקבע לפי הדור הרחוק ביותר שיש בנתונים */
+  (function dd(id,g){if(!id||!P[id])return;if(g>G)G=g;dd(P[id].f,g+1);dd(P[id].m,g+1)})('yd',0);(function dd(id,g){if(!id||!P[id])return;if(g>G)G=g;dd(P[id].f,g+1);dd(P[id].m,g+1)})('ym',0);G=Math.min(G,10);
   var rIn=function(g){var r=R0;for(var i=1;i<g;i++)r+=W[i];return r},rOut=function(g){return rIn(g)+W[g]};
   var pt=function(r,a){a=a*Math.PI/180;return[r*Math.sin(a),-r*Math.cos(a)]};
   function arc(r1,r2,a1,a2){var p1=pt(r2,a1),p2=pt(r2,a2),p3=pt(r1,a2),p4=pt(r1,a1),l=Math.abs(a2-a1)>180?1:0,sw=a2>a1?1:0;
     return 'M'+p1+' A'+r2+','+r2+' 0 '+l+' '+sw+' '+p2+' L'+p3+' A'+r1+','+r1+' 0 '+l+' '+(1-sw)+' '+p4+'Z'}
   /* צבע לכל משפחה, בגווני עץ. ככל שהדור רחוק יותר הגוון בהיר יותר */
   var BC={'מילצקי':'#6b3f22','יודקובסקי':'#5f7a2e','רזניק':'#a5552c','שיף':'#2f6650','רוזנשטיין':'#b0862a','לוינשטיין':'#3f6f86'};
-  var LIGHT=[0,0,.12,.3,.45,.55];
+  var LIGHT=[0,0,.12,.3,.45,.55,.6,.64,.68,.7,.72];
   /* משפחה חדשה שנוספת לנתונים מקבלת צבע משלה אוטומטית, ונכנסת למקרא */
   (function(){var EX=['#7b4f7d','#8a6a2f','#4a6a95','#9a5f4f','#4f8070','#a3733a','#6a5f95','#7b8a3f','#8f4f66','#3f7f8f','#94704f','#5f6f4f'],i=0;
     Object.keys(P).forEach(function(k){var f=P[k].fam||P[k].br;if(f!=='לא ידוע'&&!BC[f])BC[f]=EX[i++%EX.length]})})();
   var famOf=function(p){return p.fam||p.br},colOf=function(p){var f=famOf(p);return BC[f]||(f==='לא ידוע'?'#b3aa9c':'#857868')};
   var RK={n:0,g:0,y:1,o:2,d:2},weak=function(p){return p.lk&&RK[p.lk]>RK[p.lv]?p.lk:p.lv};
   var mix=function(hex,t){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return 'rgb('+[r,g,b].map(function(c){return Math.round(c+(255-c)*t)}).join(',')+')'};
-  var out='',brk='',found=[0,0,0,0,0,0];
+  var out='',brk='',found=[0,0,0,0,0,0,0,0,0,0,0];
   [['yd',0,180],['ym',360,180]].forEach(function(S){
     var dir=S[2]>S[1]?1:-1;
-    function walk(id,g,j){if(g>G)return;var n=Math.pow(2,g),span=Math.abs(S[2]-S[1])/n,a1=S[1]+dir*j*span,a2=a1+dir*span;
+    function walk(id,g,j,sib){if(g>G)return;var n=Math.pow(2,g),span=Math.abs(S[2]-S[1])/n,a1=S[1]+dir*j*span,a2=a1+dir*span;
       var cg=Math.min(7,span*.13),sg=Math.min(.4,span*.04);
       if(j%2===0){a1+=dir*cg/2;a2-=dir*sg/2}else{a1+=dir*sg/2;a2-=dir*cg/2}
-      if(!id){out+='<path class="seg gap" d="'+arc(rIn(g),rOut(g),a1,a2)+'"><title>עוד לא נמצא</title></path>';return}
+      if(!id){if(g>5&&!sib)return;out+='<path class="seg gap" d="'+arc(rIn(g),rOut(g),a1,a2)+'"><title>עוד לא נמצא</title></path>';return}
       var p=P[id];found[g]++;var fill=mix(colOf(p),LIGHT[g]),tc=g<=3?'#fff':'#1f2a16';
       out+='<path class="seg" data-id="'+id+'" fill="'+fill+'" d="'+arc(rIn(g),rOut(g),a1,a2)+'"><title>'+esc(p.n)+' · '+(famOf(p)==='לא ידוע'?'משפחה לא ידועה':'משפחת '+famOf(p))+'</title></path>';
       out+='<path class="band" fill="'+LV[weak(p)][1]+'" d="'+arc(rOut(g)-7,rOut(g)-2,a1+dir*.5,a2-dir*.5)+'"/>';
@@ -1329,9 +1340,10 @@ if(document.readyState!=='loading')c();else document.addEventListener('DOMConten
       if(g<=2){var w=nm.split(' '),h=Math.ceil(w.length/2);
         out+='<text x="'+q[0]+'" y="'+(q[1]-4)+'" text-anchor="middle" font-size="'+(g===1?18:15.5)+'" font-weight="700" fill="'+tc+'">'+esc(w.slice(0,h).join(' '))+'</text><text x="'+q[0]+'" y="'+(q[1]+16)+'" text-anchor="middle" font-size="'+(g===1?18:15.5)+'" font-weight="700" fill="'+tc+'">'+esc(w.slice(h).join(' '))+'</text>'}
       else{var rot=mid-90;if(mid>180&&mid<360)rot+=180;
-        out+='<text transform="translate('+q+') rotate('+rot+')" text-anchor="middle" dy="5" font-size="'+(g===3?13.5:12)+'" font-weight="500" fill="'+tc+'">'+esc(nm.split(' ').slice(0,2).join(' '))+'</text>'}
+        var aw=rm*Math.abs(a2-a1)*Math.PI/180,fs=g===3?13.5:Math.max(5,Math.min(12,aw*.55));
+        out+='<text transform="translate('+q+') rotate('+rot+')" text-anchor="middle" dy="'+(fs*.4)+'" font-size="'+fs+'" font-weight="500" fill="'+tc+'">'+esc(nm.split(' ').slice(0,2).join(' '))+'</text>'}
       if(g<G&&(p.f||p.m))couple(g+1,j,id,p.pu);
-      walk(p.f,g+1,j*2);walk(p.m,g+1,j*2+1)}
+      walk(p.f,g+1,j*2,p.m);walk(p.m,g+1,j*2+1,p.f)}
     /* קשת כהה שמחברת את שני בני הזוג (ההורים של אותו אדם), ועיגול + ביניהם */
     function couple(g,j,child,pu){var span=Math.abs(S[2]-S[1])/Math.pow(2,g),c1=S[1]+dir*(2*j)*span,c2=c1+dir*2*span,cg=Math.min(7,span*.13),r=rIn(g)+2;
       var x1=pt(r,c1+dir*cg/2),x2=pt(r,c2-dir*cg/2),m=pt(r,(c1+c2)/2),k=P[child],a1=Math.min(c1+dir*cg/2,c2-dir*cg/2),a2=Math.max(c1+dir*cg/2,c2-dir*cg/2);
@@ -1340,16 +1352,31 @@ if(document.readyState!=='loading')c();else document.addEventListener('DOMConten
       brk+='<path d="M'+x1+' A'+r+','+r+' 0 0 '+(dir>0?1:0)+' '+x2+'" fill="none" stroke="#3b2a1c" stroke-width="4" stroke-linecap="round"'+(pu?' stroke-dasharray="6 6"':'')+'/>'+
         '<circle cx="'+m[0]+'" cy="'+m[1]+'" r="'+(g<=2?9:7)+'" fill="#fffdf8" stroke="#3b2a1c" stroke-width="2"/><text x="'+m[0]+'" y="'+(m[1]+(g<=2?4.5:3.8))+'" text-anchor="middle" font-size="'+(g<=2?14:11)+'" font-weight="700" fill="#3b2a1c">+</text>'}
     couple(1,0,S[0]);
-    walk(P[S[0]].f,1,0);walk(P[S[0]].m,1,1)});
+    walk(P[S[0]].f,1,0,1);walk(P[S[0]].m,1,1,1)});
   out+=brk;
   out+='<g class="hub"><circle r="'+(R0-4)+'" fill="#6b4a2e"/><line x1="0" y1="'+(-R0+14)+'" x2="0" y2="'+(R0-14)+'" stroke="#8b6a4a"/>'+
     '<text class="hd" data-id="yd" x="44" y="-4" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">יצחק דוד</text><text x="-44" y="-4" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">ימימה</text>'+
     '<text x="0" y="30" text-anchor="middle" font-size="12" fill="#e9dcc6">נקודת המוצא</text></g>';
+  var VR=rOut(G)+14;$('fansvg').setAttribute('viewBox',[-VR,-VR,2*VR,2*VR].join(' '));
   $('fansvg').innerHTML=out;
+  /* הגדלה וגרירה של המעגל, כדי שגם הדורות הרחוקים יהיו קריאים בטלפון */
+  (function(){var sv=$('fansvg'),fw=$('fanwrap'),z=1,cx=0,cy=0,pts=new Map(),st=null,moved=false,last=0;
+    function ap(){z=Math.max(1,Math.min(z,8));var h=VR/z,m=VR-h;cx=Math.max(-m,Math.min(m,cx));cy=Math.max(-m,Math.min(m,cy));sv.setAttribute('viewBox',[cx-h,cy-h,2*h,2*h].join(' '));fw.classList.toggle('zoomed',z>1.01)}
+    function toSvg(x,y){var r=sv.getBoundingClientRect(),h=VR/z;return[cx-h+(x-r.left)/r.width*2*h,cy-h+(y-r.top)/r.height*2*h]}
+    function zoomAt(f,x,y){var p=x==null?[cx,cy]:toSvg(x,y),nz=Math.max(1,Math.min(z*f,8)),k=z/nz;cx=p[0]+(cx-p[0])*k;cy=p[1]+(cy-p[1])*k;z=nz;ap()}
+    $('fz-in').onclick=function(){zoomAt(1.6)};$('fz-out').onclick=function(){zoomAt(1/1.6)};$('fz-fit').onclick=function(){z=1;cx=cy=0;ap()};
+    sv.addEventListener('dblclick',function(e){e.preventDefault();zoomAt(2,e.clientX,e.clientY)});
+    sv.addEventListener('pointerdown',function(e){pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;st={z:z,cx:cx,cy:cy,p:new Map(pts)};if(z>1.01||pts.size>1)try{sv.setPointerCapture(e.pointerId)}catch(_){}});
+    sv.addEventListener('pointermove',function(e){if(!pts.has(e.pointerId)||!st)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});var r=sv.getBoundingClientRect(),u=2*VR/st.z/r.width;
+      if(pts.size===2&&st.p.size===2){var a=[...pts.values()],b=[...st.p.values()],d1=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),d0=Math.hypot(b[0].x-b[1].x,b[0].y-b[1].y);if(d0>0){z=st.z;cx=st.cx;cy=st.cy;zoomAt(d1/d0,(a[0].x+a[1].x)/2,(a[0].y+a[1].y)/2);moved=true}e.preventDefault();return}
+      if(st.z>1.01&&pts.size===1){var o=st.p.get(e.pointerId);if(!o)return;var dx=e.clientX-o.x,dy=e.clientY-o.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;cx=st.cx-dx*u;cy=st.cy-dy*u;ap();e.preventDefault()}});
+    ['pointerup','pointercancel'].forEach(function(t){sv.addEventListener(t,function(e){pts.delete(e.pointerId);if(pts.size===0)st=null;else st={z:z,cx:cx,cy:cy,p:new Map(pts)}})});
+    sv.addEventListener('click',function(e){if(moved){e.stopImmediatePropagation();moved=false}},true);
+    window.addEventListener('resize',ap);ap()})();
   $('fansvg').addEventListener('click',function(e){var s=e.target.closest('.seg[data-id]');if(s){card(s.dataset.id);if(matchMedia('(max-width:860px)').matches)$('pcard').scrollIntoView({behavior:'smooth',block:'start'})}
     else if(e.target.closest('.hub')){var r=$('fansvg').getBoundingClientRect();card(e.clientX>r.left+r.width/2?'yd':'ym')}});
   $('hm-legend').innerHTML='<div class="lg-row"><b>משפחה:</b>'+Object.keys(BC).map(function(k){return '<span><i class="sq" style="background:'+BC[k]+'"></i>'+k+'</span>'}).join('')+'<span><i class="sq" style="background:#b3aa9c"></i>משפחה לא ידועה</span></div><div class="lg-row"><b>ביסוס (הפס בקצה):</b>'+['g','y','o','d'].map(function(k){return '<span><i style="background:'+LV[k][1]+'"></i>'+LV[k][0]+'</span>'}).join('')+'<span><i class="sq" style="background:#f3eee3;border:1px dashed #cdbf9f"></i>עוד לא נמצא</span><span><i class="cp">+</i>מסגרת אחת = בני זוג (מקווקו: נישואין לא אומתו)</span></div>';
-  $('hm-bars').innerHTML=[1,2,3,4,5].map(function(g){var t=Math.pow(2,g+1);return '<div class="hm-bar"><span>דור '+g+' ('+t+')</span><div><i style="width:'+(found[g]/t*100)+'%"></i></div><span>'+found[g]+'/'+t+'</span></div>'}).join('');
+  $('hm-bars').innerHTML=Array.from({length:G},function(_,i){return i+1}).map(function(g){var t=Math.pow(2,g+1);return '<div class="hm-bar"><span>דור '+g+' ('+t+')</span><div><i style="width:'+(found[g]/t*100)+'%"></i></div><span>'+found[g]+'/'+t+'</span></div>'}).join('');
   /* ---------- תצוגת עץ (גרירה והגדלה) ---------- */
   var view='fan',built=false,pos={},TW=0,TH=0,X,Y,s=1,tx=0,ty=0,pw=$('pw'),vp=$('pedi');
   var ap=function(){pw.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')'};

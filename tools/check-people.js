@@ -23,7 +23,7 @@ for (const id of ids) {
 const reach = new Set(), depth = {};
 (function walk(list, d) { for (const id of list) if (id && P[id] && !reach.has(id)) { reach.add(id); depth[id] = d; walk([P[id].f, P[id].m], d + 1); } })(['yd', 'ym'], 0);
 for (const id of ids) if (!reach.has(id)) errs.push(id + ' (' + P[id].n + '): לא מחובר לאף אחד מהאבות, ולכן לא יופיע במעגל');
-for (const id of ids) if (depth[id] > 5) warn.push(P[id].n + ': דור ' + depth[id] + ', מחוץ למעגל (מופיע רק בתצוגת העץ)');
+for (const id of ids) if (depth[id] > 10) warn.push(P[id].n + ': דור ' + depth[id] + ', מחוץ למעגל (המעגל מציג עד 10 דורות)');
 // שמות הקו הישיר שמסומנים בעצים הגרפיים (class "me") חייבים להופיע ברשימה
 const names = ids.map(i => P[i].n).join(' | ');
 const re = /<span class="n[^"]*\bme\b[^"]*"[^>]*><b>([^<]+)<\/b>/g; let r;
